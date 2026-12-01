@@ -6,6 +6,10 @@
 // Tableau associatif : titre de la catégorie => liens de la catégorie,
 // chaque lien étant nom => [texte affiché, adresse, petite description].
 // Une catégorie avec un seul lien (Accueil, Contact) s'affiche comme un lien simple.
+require_once __DIR__ . '/../../src/traitement/SessionUtilisateur_ahmed.php';
+
+// Page active
+$pageActive = $pageActive ?? '';
 $menu = array(
         'Accueil' => array(
                 'accueil' => array('Accueil', '../page_acceuille/page_accueil.php', '')

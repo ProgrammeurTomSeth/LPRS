@@ -43,8 +43,11 @@ try {
 
     // Seuls les alumni et partenaires validés sont autorisés
     if (
-            !in_array($utilisateur['role'], ['alumni', 'partenaire'], true)
-            || $utilisateur['statut_validation'] !== 'valide'
+            !in_array($utilisateur['role'], ['alumni', 'partenaire', 'gestionnaire'], true)
+            || (
+                    $utilisateur['role'] !== 'gestionnaire'
+                    && $utilisateur['statut_validation'] !== 'valide'
+            )
     ) {
         header("Location: ../profil/profil_utilisateur.php");
         exit;
@@ -126,12 +129,12 @@ if (
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Ajouter une entreprise</title>
-
+    <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="ajout_entreprise.css">
 </head>
 
 <body>
-
+<?php require_once '../commun/entete.php'; ?>
 <h1>Ajouter une entreprise</h1>
 
 <?php if (!empty($message)): ?>
@@ -174,7 +177,6 @@ if (
             type="url"
             id="siteWeb"
             name="siteWeb"
-            placeholder="https://www.exemple.fr"
             required
             value="<?= htmlspecialchars($_POST['siteWeb'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
     >
@@ -192,7 +194,7 @@ if (
 >
     ← Retour
 </button>
-
+<?php require_once '../commun/pied_de_page.php'; ?>
 <script src="creation_entreprise.js"></script>
 
 </body>

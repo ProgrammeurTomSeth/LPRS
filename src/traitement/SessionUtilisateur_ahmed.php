@@ -2,7 +2,9 @@
 
 // Fichier inclus en premier par toutes les pages et tous les traitements :
 // il démarre la session et contient les fonctions communes.
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Renvoie true si un utilisateur est connecté
 function estConnecte()
