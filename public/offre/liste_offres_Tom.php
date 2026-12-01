@@ -6,6 +6,9 @@ require_once '../../src/modele/Utilisateur_Malik.php';
 require_once '../../src/repository/UtilisateurRepository_malik.php';
 require_once '../../src/repository/OffreRepository_Tom.php';
 
+function h($valeur){
+    return htmlspecialchars((string) ($valeur ?? ''), ENT_QUOTES, 'UTF-8');
+}
 $messages = array(
         'succes' => 'Votre candidature a bien été enregistrée.',
         'connexion' => 'Vous devez être connecté pour postuler.',
@@ -18,15 +21,14 @@ $messages = array(
         'creation_succes' => 'Votre offre a bien été créée et publiée.'
 );
 
-$message = "";
-$resultat = "";
+$message = '';
+$resultat = '';
 
 if (isset($_GET['resultat']) && isset($messages[$_GET['resultat']])) {
     $resultat = $_GET['resultat'];
     $message = $messages[$resultat];
 }
 
-// Message laissé par la création d'offre quand l'utilisateur n'a pas le droit de créer
 if (!empty($_SESSION['creation_offre_erreur'])) {
     $resultat = 'erreur';
     $message = $_SESSION['creation_offre_erreur'];
@@ -46,15 +48,15 @@ $profils = array(
         'alumni' => 'Alumni'
 );
 
-$roleUtilisateur = "";
+$roleUtilisateur = '';
 $peutCreerOffre = false;
 
 if (estConnecte()) {
     $utilisateurRepository = new UtilisateurRepository_malik();
     $utilisateur = $utilisateurRepository->getUtilisateurParId($_SESSION['id_utilisateur']);
-    if ($utilisateur != null) {
+    if ($utilisateur !== null) {
         $roleUtilisateur = $utilisateur->getRole();
-        $peutCreerOffre = (($roleUtilisateur == 'partenaire' || $roleUtilisateur == 'alumni') && $utilisateur->getStatutValidation() == 'valide' && !empty($utilisateur->getIdEntreprise()));
+        $peutCreerOffre = (($roleUtilisateur === 'partenaire' || $roleUtilisateur === 'alumni') && $utilisateur->getStatutValidation() === 'valide' && !empty($utilisateur->getIdEntreprise()));
     }
 }
 
@@ -78,6 +80,7 @@ $pageActive = 'offres';
     <link rel="stylesheet" href="liste_offres_Tom.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Aller au contenu principal</a>
 <?php require_once '../commun/entete.php'; ?>
 
 <main id="main">
@@ -89,150 +92,124 @@ $pageActive = 'offres';
                 / Offres
             </p>
             <h1>Offres d'emploi et de stage</h1>
-            <p>
-                Découvrez les opportunités proposées par les entreprises partenaires et postulez aux offres qui vous intéressent.
-            </p>
+            <p>Découvrez les opportunités proposées par les entreprises partenaires et postulez aux offres qui vous intéressent.</p>
         </div>
     </section>
 
     <section class="section offres-section">
         <div class="container">
             <h2>Les offres disponibles</h2>
-            <p class="section-description">
-                Retrouvez ici les offres actuellement ouvertes aux candidatures.
-            </p>
+            <p class="section-description">Retrouvez ici les offres actuellement ouvertes aux candidatures.</p>
 
-            <?php if ($peutCreerOffre) { ?>
+            <?php if ($peutCreerOffre): ?>
                 <div class="offres-actions">
                     <a href="mes_offres_Tom.php" class="btn btn-primary">
                         Gérer mes offres
                     </a>
                 </div>
-            <?php } ?>
-            <?php if ($message != "") { ?>
-                <?php if ($resultat == 'succes' || $resultat == 'creation_succes') { ?>
-                    <div class="message message-succes" role="status">
-                        <?php echo htmlspecialchars($message); ?>
-                    </div>
-                <?php } else { ?>
-                    <div class="message message-erreur" role="alert">
-                        <?php echo htmlspecialchars($message); ?>
-                    </div>
-                <?php } ?>
-            <?php } ?>
-            <?php if (count($offres) == 0) { ?>
+            <?php endif; ?>
+            <?php if ($message !== ''): ?>
+                <div class="message <?= in_array($resultat, ['succes', 'creation_succes'], true) ? 'message-succes' : 'message-erreur' ?>" role="<?= in_array($resultat, ['succes', 'creation_succes'], true) ? 'status' : 'alert' ?>">
+                    <?= h($message) ?>
+                </div>
+            <?php endif; ?>
+            <?php if (empty($offres)): ?>
                 <div class="offres-vides">
                     <h3>Aucune offre disponible</h3>
-                    <p>
-                        Il n'y a actuellement aucune offre ouverte.
-                        Revenez consulter cette page ultérieurement.
-                    </p>
+                    <p>Il n'y a actuellement aucune offre ouverte. Revenez consulter cette page ultérieurement.</p>
                 </div>
-            <?php } else { ?>
+            <?php else: ?>
                 <div class="offres-grille">
-                    <?php foreach ($offres as $offre) { ?>
+                    <?php foreach ($offres as $offre): ?>
                         <?php
-                        $bonRole = ($roleUtilisateur == 'etudiant' || $roleUtilisateur == 'alumni');
-                        $profilCompatible = ($offre['profil_cible'] == 'tous' || $offre['profil_cible'] == $roleUtilisateur);
-                        $peutPostuler = ($bonRole && $profilCompatible);
+                        $idOffre = (int) $offre['id_offre'];
+                        $bonRole = ($roleUtilisateur === 'etudiant' || $roleUtilisateur === 'alumni');
+                        $profilCompatible = ($offre['profil_cible'] === 'tous' || $offre['profil_cible'] === $roleUtilisateur);
+                        $peutPostuler = $bonRole && $profilCompatible;
                         $dejaPostule = false;
                         if (estConnecte()) {
-                            $dejaPostule = $offreRepository->aDejaPostule($offre['id_offre'], $_SESSION['id_utilisateur']);
+                            $dejaPostule = $offreRepository->aDejaPostule($idOffre, $_SESSION['id_utilisateur']);
                         }
                         ?>
                         <article class="offre-carte">
                             <div class="offre-entete">
                                 <span class="offre-type">
-                                    <?php echo isset($types[$offre['type']]) ? $types[$offre['type']] : htmlspecialchars($offre['type']); ?>
+                                    <?= h($types[$offre['type']] ?? $offre['type']) ?>
                                 </span>
                                 <span class="offre-statut">
                                     Ouverte
                                 </span>
                             </div>
                             <h3>
-                                <?php echo htmlspecialchars($offre['titre']); ?>
+                                <?= h($offre['titre']) ?>
                             </h3>
                             <p class="offre-entreprise">
-                                <?php if ($offre['nom_entreprise'] != null) { ?>
-                                    <?php echo htmlspecialchars($offre['nom_entreprise']); ?>
-                                <?php } else { ?>
-                                    Entreprise non renseignée
-                                <?php } ?>
+                                <?= h($offre['nom_entreprise'] ?? 'Entreprise non renseignée') ?>
                             </p>
 
                             <p class="offre-poste">
                                 <strong>Poste :</strong>
-                                <?php echo !empty($offre['poste'])
-                                        ? htmlspecialchars($offre['poste'])
-                                        : 'Non renseigné'; ?>
+                                <?= h(!empty($offre['poste']) ? $offre['poste'] : 'Non renseigné') ?>
                             </p>
 
                             <div class="offre-description">
-                                <?php echo htmlspecialchars($offre['description']); ?>
+                                <?= nl2br(h($offre['description'])) ?>
                             </div>
-                            <?php if ($offre['missions'] != null) { ?>
+                            <?php if (!empty($offre['missions'])): ?>
                                 <div class="offre-missions">
                                     <h4>Missions</h4>
                                     <p>
-                                        <?php echo htmlspecialchars($offre['missions']); ?>
+                                        <?= nl2br(h($offre['missions'])) ?>
                                     </p>
                                 </div>
-                            <?php } ?>
+                            <?php endif; ?>
                             <div class="offre-informations">
                                 <p>
                                     <strong>Profil recherché :</strong>
-                                    <?php echo isset($profils[$offre['profil_cible']]) ? $profils[$offre['profil_cible']] : htmlspecialchars($offre['profil_cible']); ?>
+                                    <?= h($profils[$offre['profil_cible']] ?? $offre['profil_cible']) ?>
                                 </p>
                                 <p>
                                     <strong>Salaire :</strong>
-                                    <?php if ($offre['salaire_fr'] != null) { ?>
-                                        <?php echo htmlspecialchars($offre['salaire_fr']); ?> €
-                                    <?php } else { ?>
+                                    <?php if ($offre['salaire_fr'] !== null): ?>
+                                        <?= h($offre['salaire_fr']) ?> €
+                                    <?php else: ?>
                                         Non renseigné
-                                    <?php } ?>
+                                    <?php endif; ?>
                                 </p>
                                 <p>
                                     <strong>Publication :</strong>
-                                    <?php echo htmlspecialchars($offre['date_fr']); ?>
+                                    <?= h($offre['date_fr']) ?>
                                 </p>
                             </div>
                             <div class="offre-candidature">
-                                <?php if ($dejaPostule) { ?>
-                                    <p class="deja-postule">
-                                        Vous avez déjà postulé à cette offre.
-                                    </p>
-                                <?php } elseif (!estConnecte()) { ?>
-                                    <p>
-                                        Connectez-vous avec un compte étudiant ou alumni pour postuler.
-                                    </p>
+                                <?php if ($dejaPostule): ?>
+                                    <p class="deja-postule">Vous avez déjà postulé à cette offre.</p>
+                                <?php elseif (!estConnecte()): ?>
+                                    <p>Connectez-vous avec un compte étudiant ou alumni pour postuler.</p>
                                     <a class="bouton" href="../connexion/connexion.php">
                                         Se connecter
                                     </a>
-                                <?php } elseif (!$bonRole) { ?>
-                                    <p>
-                                        La candidature est réservée aux étudiants et aux alumni.
-                                    </p>
-                                <?php } elseif (!$peutPostuler) { ?>
-                                    <p>
-                                        Cette offre ne correspond pas à votre profil.
-                                    </p>
-                                <?php } else { ?>
+                                <?php elseif (!$bonRole): ?>
+                                    <p>La candidature est réservée aux étudiants et aux alumni.</p>
+                                <?php elseif (!$peutPostuler): ?>
+                                    <p>Cette offre ne correspond pas à votre profil.</p>
+                                <?php else: ?>
                                     <form method="POST" action="../../src/traitement/ListeOffreTraitement_Tom.php" class="form-candidature">
-                                        <input type="hidden" name="id_offre" value="<?php echo (int) $offre['id_offre']; ?>">
-                                        <label for="motivation-<?php echo (int) $offre['id_offre']; ?>">
+                                        <input type="hidden" name="id_offre" value="<?= $idOffre ?>">
+                                        <label for="motivation-<?= $idOffre ?>">
                                             Votre motivation
                                         </label>
-                                        <textarea id="motivation-<?php echo (int) $offre['id_offre']; ?>" name="motivation" rows="4" maxlength="5000" required placeholder="Expliquez pourquoi cette offre vous intéresse..."></textarea>
+                                        <textarea id="motivation-<?= $idOffre ?>" name="motivation" rows="4" maxlength="5000" required placeholder="Expliquez pourquoi cette offre vous intéresse..."></textarea>
                                         <button type="submit" class="bouton">
                                             Postuler
                                         </button>
                                     </form>
-                                <?php } ?>
+                                <?php endif; ?>
                             </div>
                         </article>
-                    <?php } ?>
+                    <?php endforeach; ?>
                 </div>
-            <?php } ?>
+            <?php endif; ?>
         </div>
     </section>
 </main>
