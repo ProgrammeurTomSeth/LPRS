@@ -112,7 +112,6 @@ class OffreRepository_Tom
             entreprise.nom_entreprise,
             utilisateur.nom_utilisateur,
             utilisateur.prenom_utilisateur,
-            utilisateur.poste AS poste,
             DATE_FORMAT(offre.date_publication, '%d/%m/%Y') AS date_fr,
             FORMAT(offre.salaire, 2, 'fr_FR') AS salaire_fr
         FROM offre
