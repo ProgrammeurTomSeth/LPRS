@@ -2,12 +2,10 @@
 
 class Formation_ahmed{
     private $connexionBdd;
-
     public function __construct(){
         $bdd = new Bdd();
         $this->connexionBdd = $bdd->getConnexionBdd();
     }
-
     public function getFormation($id_formation){
         $req = $this->connexionBdd->prepare("SELECT * FROM formation WHERE id_formation = :id");
         $req->execute(array('id' => $id_formation));
@@ -17,17 +15,15 @@ class Formation_ahmed{
             $formation->setIdFormation($ligne['id_formation']);
             $formation->setNomFormation($ligne['nom_formation']);
             $formation->setTypeFormation($ligne['type_formation']);
+            $formation->setDescription($ligne['description'] ?? '');
             return $formation;
         }
         return null;
     }
-
     public function getAllFormations(){
-        $req = $this->connexionBdd->prepare(
-            "SELECT * FROM formation ORDER BY nom_formation ASC"
-        );
+        $req = $this->connexionBdd->prepare("SELECT * FROM formation ORDER BY nom_formation ASC");
         $req->execute();
-        return $req->fetchAll();
+        return $req->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function nomFormationExiste($nom_formation, $id_formation = null){
@@ -45,22 +41,22 @@ class Formation_ahmed{
     }
 
     public function ajouterFormation($formation){
-        $req = $this->connexionBdd->prepare("INSERT INTO formation (nom_formation, type_formation) VALUES (:nom, :type)");
-        return $req->execute(array(
-            'nom' => trim($formation->getNomFormation()),
-            'type' => $formation->getTypeFormation()
-        ));
-    }
-
-    public function modifierFormation($formation){
-        $req = $this->connexionBdd->prepare("UPDATE formation SET nom_formation = :nom, type_formation = :type WHERE id_formation = :id");
+        $req = $this->connexionBdd->prepare("INSERT INTO formation (nom_formation, type_formation, description) VALUES (:nom, :type, :description)");
         return $req->execute(array(
             'nom' => trim($formation->getNomFormation()),
             'type' => $formation->getTypeFormation(),
+            'description' => $formation->getDescription()
+        ));
+    }
+    public function modifierFormation($formation){
+        $req = $this->connexionBdd->prepare("UPDATE formation SET nom_formation = :nom, type_formation = :type, description = :description WHERE id_formation = :id");
+        return $req->execute(array(
+            'nom' => trim($formation->getNomFormation()),
+            'type' => $formation->getTypeFormation(),
+            'description' => $formation->getDescription(),
             'id' => $formation->getIdFormation()
         ));
     }
-
     public function supprimerFormation($id_formation){
         $req = $this->connexionBdd->prepare("DELETE FROM formation WHERE id_formation = :id");
         return $req->execute(array('id' => $id_formation));

@@ -137,7 +137,7 @@ INSERT INTO `evenement` (`id_evenement`, `type_evenement`, `titre`, `description
 -- --------------------------------------------------------
 
 --
--- Structure de la table `formation`
+-- Structure de la table formation
 --
 
 DROP TABLE IF EXISTS `formation`;
@@ -145,17 +145,23 @@ CREATE TABLE IF NOT EXISTS `formation` (
   `id_formation` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `nom_formation` varchar(150) NOT NULL,
   `type_formation` enum('bac_pro','bac_techno','bts') NOT NULL,
+  `description` text DEFAULT NULL,
   PRIMARY KEY (`id_formation`),
   UNIQUE KEY `uq_formation_nom` (`nom_formation`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
---
--- Déchargement des données de la table `formation`
---
+-- Données de la table formation
 
-INSERT INTO `formation` (`id_formation`, `nom_formation`, `type_formation`) VALUES
-(1, 'BTS SIO', 'bts'),
-(2, 'Bac technologique STI2D', 'bac_techno');
+INSERT INTO `formation`
+(`id_formation`, `nom_formation`, `type_formation`, `description`)
+VALUES
+(1, 'BTS SIO', 'bts', 'Le BTS Services Informatiques aux Organisations forme des techniciens capables de participer au développement, à la maintenance et à la gestion des systèmes informatiques. Il propose les options SLAM et SISR.'), 
+(2, 'Bac technologique STI2D', 'bac_techno', 'Le baccalauréat technologique Sciences et Technologies de l’Industrie et du Développement Durable permet de découvrir les innovations technologiques, les systèmes techniques et les enjeux du développement durable.'), 
+(3, 'Bac pro TRPM', 'bac_pro', 'Le baccalauréat professionnel Technicien en Réalisation de Produits Mécaniques forme à la fabrication de pièces mécaniques, à l’utilisation de machines-outils et aux procédés de production industrielle.'), 
+(4, 'Bac pro MSPC', 'bac_pro', 'Le baccalauréat professionnel Maintenance des Systèmes de Production Connectés forme à l’installation, au contrôle et à la maintenance des équipements et systèmes industriels.'), 
+(5, 'Bac pro CIEL', 'bac_pro', 'Le baccalauréat professionnel Cybersécurité, Informatique et réseaux, Électronique permet d’acquérir des compétences en réseaux informatiques, en électronique et en cybersécurité.'), 
+(6, 'BTS CPRP', 'bts', 'Le BTS Conception des Processus de Réalisation de Produits forme à la conception et à l’optimisation des procédés de fabrication de pièces et de produits industriels.'), 
+(7, 'BTS MSPC', 'bts', 'Le BTS Maintenance des Systèmes forme à la maintenance préventive et corrective des équipements, au diagnostic des pannes et à l’amélioration de la disponibilité des installations.');
 
 -- --------------------------------------------------------
 
