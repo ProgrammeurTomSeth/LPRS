@@ -107,6 +107,8 @@ $pageActive = 'annuaire';
                             <th>Prénom</th>
                             <th>Email</th>
                             <th>Téléphone</th>
+                            <th>Année de promo</th>
+                            <th>Formation</th>
                         </tr>
                         </thead>
 
@@ -146,6 +148,20 @@ $pageActive = 'annuaire';
                                                     ENT_QUOTES,
                                                     'UTF-8'
                                             )
+                                            : '—'
+                                    ?>
+                                </td>
+
+                                <td data-label="Année de promo">
+                                    <?= !empty($a['annee_promo'])
+                                            ? htmlspecialchars($a['annee_promo'], ENT_QUOTES, 'UTF-8')
+                                            : '—'
+                                    ?>
+                                </td>
+
+                                <td data-label="Formation">
+                                    <?= !empty($a['nom_formation'])
+                                            ? htmlspecialchars($a['nom_formation'], ENT_QUOTES, 'UTF-8')
                                             : '—'
                                     ?>
                                 </td>

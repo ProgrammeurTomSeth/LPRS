@@ -47,17 +47,19 @@ class UtilisateurRepository_malik
 
     // Annuaire : alumni dont le compte est validé, triés par nom.
     // Si $recherche n'est pas vide, on ne garde que ceux dont le nom ou le prénom la contient.
+    // LEFT JOIN formation : on récupère le nom de la formation de l'alumni
+    // (LEFT JOIN et pas JOIN, pour garder aussi les alumni qui n'ont pas de formation)
     public function getAnnuaireAlumni($recherche = '')
     {
         $recherche = trim($recherche);
 
         if ($recherche == '') {
             // Pas de recherche : tous les alumni
-            $req = $this->connexionBdd->prepare("SELECT nom_utilisateur, prenom_utilisateur, mail, telephone FROM utilisateur WHERE role = 'alumni' AND statut_validation = 'valide' ORDER BY nom_utilisateur, prenom_utilisateur");
+            $req = $this->connexionBdd->prepare("SELECT u.nom_utilisateur, u.prenom_utilisateur, u.mail, u.telephone, u.annee_promo, f.nom_formation FROM utilisateur u LEFT JOIN formation f ON u.id_formation = f.id_formation WHERE u.role = 'alumni' AND u.statut_validation = 'valide' ORDER BY u.nom_utilisateur, u.prenom_utilisateur");
             $req->execute();
         } else {
             // Recherche : le % veut dire "n'importe quels caractères avant ou après"
-            $req = $this->connexionBdd->prepare("SELECT nom_utilisateur, prenom_utilisateur, mail, telephone FROM utilisateur WHERE role = 'alumni' AND statut_validation = 'valide' AND (nom_utilisateur LIKE :r1 OR prenom_utilisateur LIKE :r2) ORDER BY nom_utilisateur, prenom_utilisateur");
+            $req = $this->connexionBdd->prepare("SELECT u.nom_utilisateur, u.prenom_utilisateur, u.mail, u.telephone, u.annee_promo, f.nom_formation FROM utilisateur u LEFT JOIN formation f ON u.id_formation = f.id_formation WHERE u.role = 'alumni' AND u.statut_validation = 'valide' AND (u.nom_utilisateur LIKE :r1 OR u.prenom_utilisateur LIKE :r2) ORDER BY u.nom_utilisateur, u.prenom_utilisateur");
             $req->execute(array(
                 'r1' => '%' . $recherche . '%',
                 'r2' => '%' . $recherche . '%'
