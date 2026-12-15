@@ -5,7 +5,7 @@
    ========================================================= */
 
 /* ---------- Bannière : texte à gauche, chiffres clés à droite ---------- */
-.accueil-hero { min-height: 440px; padding: 56px 0; }
+.accueil-hero { min-height: 560px; padding: 56px 0; }
 .accueil-hero-grid {
   position: relative; /* au-dessus du voile sombre */
   z-index: 1;

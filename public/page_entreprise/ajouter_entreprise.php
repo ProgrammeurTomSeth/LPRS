@@ -128,72 +128,115 @@ if (
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Ajouter une entreprise</title>
+    <title>Ajouter une entreprise — Lycée Robert Schuman</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="ajout_entreprise.css">
 </head>
 
 <body>
+
+<?php $pageActive = 'entreprises'; ?>
 <?php require_once '../commun/entete.php'; ?>
-<h1>Ajouter une entreprise</h1>
 
-<?php if (!empty($message)): ?>
-    <p class="message">
-        <?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?>
-    </p>
-<?php endif; ?>
+<main id="main">
 
-<form method="POST" action="" id="formEntreprise">
+    <section class="page-hero">
+        <div class="hero-overlay"></div>
 
-    <label for="nom">Nom de l'entreprise</label>
-    <input
-            type="text"
-            id="nom"
-            name="nom"
-            required
-            value="<?= htmlspecialchars($_POST['nom'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-    >
+        <div class="container hero-content">
+            <p class="breadcrumb">
+                <a href="../page_acceuille/page_accueil.php">Accueil</a>
+                /
+                <a href="page_entreprise.php">Entreprises</a>
+                / Ajouter une entreprise
+            </p>
 
-    <label for="activite">Activité</label>
-    <input
-            type="text"
-            id="activite"
-            name="activite"
-            required
-            value="<?= htmlspecialchars($_POST['activite'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-    >
+            <h1>Ajouter une entreprise</h1>
 
-    <label for="adresse">Adresse</label>
-    <input
-            type="text"
-            id="adresse"
-            name="adresse"
-            required
-            value="<?= htmlspecialchars($_POST['adresse'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-    >
+            <p>Renseignez les informations de l'entreprise pour créer sa fiche.</p>
+        </div>
+    </section>
 
-    <label for="siteWeb">Site web</label>
-    <input
-            type="url"
-            id="siteWeb"
-            name="siteWeb"
-            required
-            value="<?= htmlspecialchars($_POST['siteWeb'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-    >
+    <section class="section ajout-entreprise-section">
 
-    <button type="submit">
-        Ajouter l'entreprise
-    </button>
+        <div class="container">
 
-</form>
+            <div class="ajout-entreprise-introduction">
+                <h2>Informations sur l'entreprise</h2>
+                <p>
+                    Tous les champs sont obligatoires. Le site web sert d'identifiant :
+                    une même entreprise ne peut être créée qu'une seule fois.
+                </p>
+            </div>
 
-<button
-        type="button"
-        onclick="history.back()"
-        class="btn-retour"
->
-    ← Retour
-</button>
+            <?php if (!empty($message)): ?>
+                <div class="form-status form-status--error" role="alert">
+                    <?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?>
+                </div>
+            <?php endif; ?>
+
+            <form method="POST" action="" id="formEntreprise" class="ajout-entreprise-card">
+
+                <div class="form-group">
+                    <label for="nom">Nom de l'entreprise</label>
+                    <input
+                            type="text"
+                            id="nom"
+                            name="nom"
+                            required
+                            value="<?= htmlspecialchars($_POST['nom'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="activite">Activité</label>
+                    <input
+                            type="text"
+                            id="activite"
+                            name="activite"
+                            required
+                            value="<?= htmlspecialchars($_POST['activite'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adresse">Adresse</label>
+                    <input
+                            type="text"
+                            id="adresse"
+                            name="adresse"
+                            required
+                            value="<?= htmlspecialchars($_POST['adresse'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="siteWeb">Site web</label>
+                    <input
+                            type="url"
+                            id="siteWeb"
+                            name="siteWeb"
+                            placeholder="https://www.exemple.fr"
+                            required
+                            value="<?= htmlspecialchars($_POST['siteWeb'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                    >
+                </div>
+
+                <div class="form-actions">
+                    <a href="page_entreprise.php" class="btn btn-outline">Annuler</a>
+                    <button type="submit" class="btn btn-primary">Ajouter l'entreprise</button>
+                </div>
+
+            </form>
+        </div>
+    </section>
+</main>
+
 <?php require_once '../commun/pied_de_page.php'; ?>
 <script src="creation_entreprise.js"></script>
 
