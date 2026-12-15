@@ -9,6 +9,7 @@ if (navToggle && mainNav) {
     });
 }
 
+// Vérification du formulaire de création d'offre avant l'envoi
 document.addEventListener('DOMContentLoaded', function () {
     const formulaire = document.querySelector('.form-creation-offre');
 
@@ -25,6 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const boutonPublication = formulaire.querySelector('button[type="submit"]');
 
+    // Affiche un message d'erreur sous le champ
     function afficherErreur(champ, message) {
         let erreur = champ.parentElement.querySelector('.erreur-js');
 
@@ -40,6 +42,7 @@ document.addEventListener('DOMContentLoaded', function () {
         champ.setCustomValidity(message);
     }
 
+    // Retire le message d'erreur du champ
     function supprimerErreur(champ) {
         const erreur = champ.parentElement.querySelector('.erreur-js');
 
@@ -51,6 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
         champ.setCustomValidity('');
     }
 
+    // Champ texte obligatoire
     function verifierChampTexte(champ, nomChamp) {
 
         const valeur = champ.value.trim();
@@ -65,6 +69,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return true;
     }
 
+    // Salaire facultatif : nombre positif, 2 décimales max
     function verifierSalaire() {
         const valeur = champSalaire.value.trim();
 
@@ -87,6 +92,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return true;
     }
 
+    // Type de contrat parmi la liste
     function verifierType() {
         const typesAutorises = ['stage', 'alternance', 'cdd', 'cdi'];
 
@@ -98,6 +104,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return true;
     }
 
+    // Profil ciblé parmi la liste
     function verifierProfil() {
         const profilsAutorises = ['tous', 'etudiant', 'alumni'];
 
@@ -109,12 +116,14 @@ document.addEventListener('DOMContentLoaded', function () {
         return true;
     }
 
+    // Enlève les espaces au début et à la fin
     function nettoyerChamps() {
         champTitre.value = champTitre.value.trim();
         champDescription.value = champDescription.value.trim();
         champMissions.value = champMissions.value.trim();
     }
 
+    // À l'envoi : bloque si un champ est invalide, sinon désactive le bouton
     formulaire.addEventListener('submit', function (event) {
         nettoyerChamps();
 
@@ -151,6 +160,7 @@ document.addEventListener('DOMContentLoaded', function () {
         boutonPublication.textContent = 'Publication en cours...';
     });
 
+    // L'erreur disparaît dès que l'utilisateur modifie le champ
     const champs = [champTitre, champDescription, champMissions, champSalaire, champType, champProfil];
 
     champs.forEach(function (champ) {

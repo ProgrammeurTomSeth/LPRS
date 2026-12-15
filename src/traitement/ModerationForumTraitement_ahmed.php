@@ -17,17 +17,20 @@ if (!estConnecte() || !estModerateur($_SESSION['role'])) {
     exit;
 }
 
+// Accès uniquement par le formulaire (POST)
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header('Location: ../../public/Page_Admin/moderation_forum.php');
     exit;
 }
 
+// Lecture de l'action et du message concerné
 $action = lireChamp('action');
 $idMessage = (int) lireChamp('id_forum');
 
 $forumRepository = new ForumRepository_ahmed();
 $signalementRepository = new SignalementForumRepository_ahmed();
 
+// Exécute l'action demandée
 if ($forumRepository->getMessage($idMessage) == null) {
     $_SESSION['moderation_erreur'] = "Ce message n'existe plus.";
 } elseif ($action == 'supprimer_message') {

@@ -33,12 +33,14 @@ $descriptionsRoles = array(
     'partenaire' => 'Je représente une entreprise.',
     'professeur' => "J'enseigne au lycée."
 );
+// Libellé court de chaque type de formation
 $typesFormation = array(
     'bac_pro' => 'Bac pro',
     'bac_techno' => 'Bac techno',
     'bts' => 'BTS'
 );
 
+// Formations et entreprises proposées dans les listes déroulantes
 $formationRepository = new Formation_ahmed();
 $formations = $formationRepository->getAllFormations();
 $entrepriseRepository = new EntrepriseRepository_Tom();

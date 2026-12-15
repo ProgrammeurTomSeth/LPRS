@@ -4,9 +4,12 @@ require_once '../../src/traitement/SessionUtilisateur_ahmed.php';
 require_once '../../src/bdd/bdd.php';
 require_once '../../src/modele/formation_anais.php';
 require_once '../../src/repository/Formation_ahmed.php';
+// Lien du menu à mettre en avant
 $pageActive = 'formations';
+// Liste des formations à afficher
 $formationRepository = new Formation_ahmed();
 $formations = $formationRepository->getAllFormations();
+// Libellé affiché pour chaque type
 $typesFormation = array(
         'bac_pro' => 'Bac professionnel',
         'bac_techno' => 'Bac technologique',
@@ -46,6 +49,7 @@ $typesFormation = array(
                 <?php if (count($formations) == 0) { ?>
                     <p class="formations-vide">Aucune formation n'est disponible pour le moment.</p>
                 <?php } else { ?>
+                    <!-- Une carte par formation -->
                     <?php foreach ($formations as $formation) { ?>
                         <article class="formation-card">
                             <h3>

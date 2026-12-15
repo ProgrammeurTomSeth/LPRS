@@ -20,6 +20,7 @@ $recherche = trim($_GET['nom'] ?? '');
 $utilisateurRepository = new UtilisateurRepository_malik();
 $alumni = $utilisateurRepository->getAnnuaireAlumni($recherche);
 
+// Lien du menu à mettre en avant
 $pageActive = 'annuaire';
 
 ?>

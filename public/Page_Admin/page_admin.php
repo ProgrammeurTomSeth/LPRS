@@ -11,6 +11,7 @@ if (!estConnecte() || $_SESSION['role'] != 'gestionnaire') {
     exit;
 }
 
+// Liste de tous les utilisateurs
 $repository = new UtilisateurRepository_malik();
 $utilisateurs = $repository->getAllUtilisateurs();
 
@@ -132,6 +133,7 @@ $pageActive = 'admin';
                                     <div class="actions-boutons">
                                         <a href="page_admin.php?modifier=<?php echo $ligne['id_utilisateur']; ?>" class="btn btn-outline btn-sm">Modifier</a>
 
+                                        <!-- Activer / désactiver le compte -->
                                         <form method="post" action="../../src/traitement/ActionAdmin_malik.php" class="inline">
                                             <input type="hidden" name="id_utilisateur" value="<?php echo $ligne['id_utilisateur']; ?>">
 

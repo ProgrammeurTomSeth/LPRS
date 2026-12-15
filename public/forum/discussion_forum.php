@@ -16,6 +16,7 @@ if (!estConnecte()) {
 $idConnecte = $_SESSION['id_utilisateur'];
 $roleConnecte = $_SESSION['role'];
 
+// Identifiant du sujet dans l'adresse (?id=...)
 $idPost = 0;
 if (isset($_GET['id'])) {
     $idPost = (int) $_GET['id'];
@@ -146,6 +147,7 @@ $pageActive = 'forum';
                             <?php } ?>
                         <?php } ?>
                         <?php if ($moderateur) { ?>
+                            <!-- Suppression du sujet (modérateur seulement) -->
                             <form action="../../src/traitement/ForumTraitement_ahmed.php" method="post" class="form-supprimer" data-confirmation="Supprimer ce sujet et tous ses commentaires ?">
                                 <input type="hidden" name="action" value="supprimer">
                                 <input type="hidden" name="id_forum" value="<?php echo $post['id_forum']; ?>">
@@ -214,6 +216,7 @@ $pageActive = 'forum';
                                     <?php } ?>
                                 <?php } ?>
                                 <?php if ($moderateur) { ?>
+                                    <!-- Suppression du commentaire (modérateur seulement) -->
                                     <form action="../../src/traitement/ForumTraitement_ahmed.php" method="post" class="form-supprimer" data-confirmation="Supprimer ce commentaire et ses réponses ?">
                                         <input type="hidden" name="action" value="supprimer">
                                         <input type="hidden" name="id_forum" value="<?php echo $idCommentaire; ?>">
@@ -262,6 +265,7 @@ $pageActive = 'forum';
                                                         <?php } ?>
                                                     <?php } ?>
                                                     <?php if ($moderateur) { ?>
+                                                        <!-- Suppression de la réponse (modérateur seulement) -->
                                                         <form action="../../src/traitement/ForumTraitement_ahmed.php" method="post" class="form-supprimer" data-confirmation="Supprimer cette réponse ?">
                                                             <input type="hidden" name="action" value="supprimer">
                                                             <input type="hidden" name="id_forum" value="<?php echo $reponse['id_forum']; ?>">

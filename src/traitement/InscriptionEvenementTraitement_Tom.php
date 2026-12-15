@@ -5,6 +5,7 @@ require_once '../bdd/bdd.php';
 require_once '../modele/evenement_anais.php';
 require_once '../repository/EvenementRepository_ahmed.php';
 
+// Vérifications successives : chaque cas donne un code résultat affiché sur la liste
 if (!estConnecte()) {
     $resultat = 'connexion';
 } elseif ($_SERVER["REQUEST_METHOD"] != "POST") {
@@ -32,5 +33,6 @@ if (!estConnecte()) {
     }
 }
 
+// Retour à la liste des événements avec le résultat
 header('Location: ../../public/evenement/liste_evenement_Tom.php?resultat=' . $resultat);
 exit;

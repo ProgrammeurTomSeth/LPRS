@@ -5,6 +5,7 @@ class UtilisateurRepository_malik
 {
     private $connexionBdd;
 
+    // Récupère la connexion à la base
     public function __construct()
     {
         $bdd = new Bdd();
@@ -82,6 +83,7 @@ class UtilisateurRepository_malik
         return $req->fetchAll();
     }
 
+    // Ajoute un nouvel utilisateur
     public function ajouterUtilisateur($utilisateur)
     {
         $req = $this->connexionBdd->prepare("INSERT INTO utilisateur (nom_utilisateur, prenom_utilisateur, mail, mdp, telephone, date_naissance, role, statut_validation, cv, annee_promo, id_formation, specialite, motif_inscription, id_entreprise, poste, id_gestionnaire_createur) VALUES (:nom, :prenom, :mail, :mdp, :telephone, :date_naissance, :role, :statut, :cv, :annee_promo, :id_formation, :specialite, :motif, :id_entreprise, :poste, :id_gestionnaire)");
@@ -120,6 +122,7 @@ class UtilisateurRepository_malik
         ));
     }
 
+    // Supprime un utilisateur
     public function supprimerUtilisateur($id_utilisateur)
     {
         $req = $this->connexionBdd->prepare("DELETE FROM utilisateur WHERE id_utilisateur = :id");

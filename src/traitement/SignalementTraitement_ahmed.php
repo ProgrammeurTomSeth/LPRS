@@ -12,11 +12,13 @@ require_once '../modele/SignalementForum_ahmed.php';
 require_once '../repository/ForumRepository_ahmed.php';
 require_once '../repository/SignalementForumRepository_ahmed.php';
 
+// Il faut être connecté
 if (!estConnecte()) {
     header('Location: ../../public/connexion/connexion.php');
     exit;
 }
 
+// Accès uniquement par le formulaire (POST)
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header('Location: ../../public/forum/forum.php');
     exit;
@@ -25,6 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
 $idConnecte = $_SESSION['id_utilisateur'];
 $roleConnecte = $_SESSION['role'];
 
+// Lecture des champs du formulaire
 $idMessage = (int) lireChamp('id_forum');
 $motif = lireChamp('motif');
 $commentaire = trim((string) lireChamp('commentaire'));
@@ -42,14 +45,17 @@ if ($message == null || !peutAccederCanal($message->getCanal(), $roleConnecte) |
     exit;
 }
 
+// Sujet du message (pour revenir sur la bonne discussion)
 $idPost = $forumRepository->getIdPost($idMessage);
 
+// Un utilisateur ne peut signaler qu'une fois le même message
 if ($signalementRepository->aDejaSignale($idMessage, $idConnecte)) {
     $_SESSION['forum_erreur'] = "Vous avez déjà signalé ce message.";
     header('Location: ../../public/forum/discussion_forum.php?id=' . $idPost);
     exit;
 }
 
+// Vérification du motif et du commentaire
 $erreur = "";
 if (!isset($motifsSignalement[$motif])) {
     $erreur = "Veuillez choisir un motif.";
@@ -65,10 +71,12 @@ if ($erreur != "") {
     exit;
 }
 
+// Commentaire vide enregistré comme NULL
 if ($commentaire == "") {
     $commentaire = null;
 }
 
+// Enregistrement du signalement
 $signalement = new SignalementForum_ahmed();
 $signalement->setIdForum($idMessage);
 $signalement->setIdUtilisateur($idConnecte);

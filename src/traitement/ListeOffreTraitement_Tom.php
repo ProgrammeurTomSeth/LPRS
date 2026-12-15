@@ -8,6 +8,7 @@ require_once '../modele/Utilisateur_Malik.php';
 require_once '../repository/UtilisateurRepository_malik.php';
 require_once '../mail/Mailer_ahmed.php';
 
+// Vérifications successives : chaque cas donne un code résultat affiché sur la page
 if (!estConnecte()) {
     $resultat = 'connexion';
 } elseif ($_SESSION['role'] != 'etudiant' && $_SESSION['role'] != 'alumni') {
@@ -31,6 +32,7 @@ if (!estConnecte()) {
     } elseif ($repository->aDejaPostule($idOffre, $idUtilisateur)) {
         $resultat = 'deja_postule';
     } else {
+        // Toutes les vérifications sont passées : on enregistre la candidature
         $repository->ajouterCandidature($idOffre, $idUtilisateur, $motivation);
         $resultat = 'succes';
 
@@ -49,5 +51,6 @@ if (!estConnecte()) {
     }
 }
 
+// Retour à la liste des offres avec le résultat
 header('Location: ../../public/offre/liste_offres_Tom.php?resultat=' . $resultat);
 exit;

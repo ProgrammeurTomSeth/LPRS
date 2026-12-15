@@ -25,6 +25,7 @@ if ($utilisateur == null) {
     exit;
 }
 
+// Libellés affichés pour le rôle et les statuts
 $roles = array(
     'etudiant' => 'Étudiant',
     'alumni' => 'Ancien élève (alumni)',
@@ -93,6 +94,7 @@ $peutGererOffres = ($utilisateur->getStatutValidation() == 'valide' && $utilisat
 // Initiales affichées dans le rond (mb_ : versions de substr/strtoupper qui gèrent les accents)
 $initiales = mb_strtoupper(mb_substr($utilisateur->getPrenom(), 0, 1) . mb_substr($utilisateur->getNom(), 0, 1));
 
+// Événements organisés et événements où l'utilisateur est inscrit
 $evenementRepository = new EvenementRepository_ahmed();
 $evenementsOrganises = $evenementRepository->getEvenementsOrganises($utilisateur->getIdUtilisateur());
 $evenementsInscrits = $evenementRepository->getEvenementsInscrits($utilisateur->getIdUtilisateur());
@@ -306,6 +308,7 @@ $pageActive = 'profil';
                                             <td><?php echo htmlspecialchars($invitation['lieu']); ?></td>
                                             <td><?php echo htmlspecialchars($invitation['createurs']); ?></td>
                                             <td>
+                                                <!-- Le professeur accepte ou refuse l'invitation -->
                                                 <form method="post" action="../../src/traitement/InvitationEvenementTraitement_malik.php" class="form-invitation">
                                                     <input type="hidden" name="id_evenement" value="<?php echo $invitation['id_evenement']; ?>">
                                                     <button type="submit" name="action" value="accepter" class="btn btn-primary btn-sm">Accepter</button>

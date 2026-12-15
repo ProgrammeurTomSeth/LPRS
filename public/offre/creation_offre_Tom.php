@@ -6,11 +6,13 @@ require_once '../../src/modele/Utilisateur_Malik.php';
 require_once '../../src/repository/UtilisateurRepository_malik.php';
 require_once '../../src/repository/OffreRepository_Tom.php';
 
+// Il faut être connecté
 if (!estConnecte()) {
     header('Location: ../connexion/connexion.php');
     exit;
 }
 
+// Récupère l'utilisateur connecté
 $utilisateurRepository = new UtilisateurRepository_malik();
 $utilisateur = $utilisateurRepository->getUtilisateurParId($_SESSION['id_utilisateur']);
 
@@ -22,12 +24,14 @@ if ($utilisateur == null) {
 $roleUtilisateur = $utilisateur->getRole();
 $idEntreprise = $utilisateur->getIdEntreprise();
 
+// Seul un partenaire/alumni validé et rattaché à une entreprise peut publier
 if (($roleUtilisateur != 'partenaire' && $roleUtilisateur != 'alumni') || empty($idEntreprise) || $utilisateur->getStatutValidation() != 'valide') {
     $_SESSION['creation_offre_erreur'] = "La création d'offres est réservée aux partenaires et aux alumni validés, rattachés à une entreprise.";
     header('Location: liste_offres_Tom.php');
     exit;
 }
 
+// Jeton CSRF : vérifié par le traitement pour s'assurer que le formulaire vient du site
 if (empty($_SESSION['creation_offre_csrf'])) {
     try {
         $_SESSION['creation_offre_csrf'] = bin2hex(random_bytes(32));
@@ -38,6 +42,7 @@ if (empty($_SESSION['creation_offre_csrf'])) {
     }
 }
 
+// Erreur laissée en session par le traitement
 $erreur = "";
 
 if (!empty($_SESSION['creation_offre_erreur'])) {
@@ -45,6 +50,7 @@ if (!empty($_SESSION['creation_offre_erreur'])) {
     unset($_SESSION['creation_offre_erreur']);
 }
 
+// Valeurs saisies avant l'erreur, pour pré-remplir le formulaire
 $anciennesValeurs = array();
 
 if (!empty($_SESSION['creation_offre_anciennes_valeurs'])) {
@@ -52,10 +58,12 @@ if (!empty($_SESSION['creation_offre_anciennes_valeurs'])) {
     unset($_SESSION['creation_offre_anciennes_valeurs']);
 }
 
+// Renvoie la valeur saisie précédemment (échappée), ou ''
 function ancienneValeur($nom, $anciennesValeurs){
     return htmlspecialchars($anciennesValeurs[$nom] ?? '', ENT_QUOTES, 'UTF-8');
 }
 
+// Lien du menu à mettre en avant
 $pageActive = 'offres';
 
 ?>
@@ -119,6 +127,7 @@ $pageActive = 'offres';
                 </div>
             <?php } ?>
 
+            <!-- Formulaire vérifié en JavaScript (creation_offre_Tom.js) puis par le traitement PHP -->
             <form action="../../src/traitement/CreationOffreTraitement_Tom.php" method="POST" class="form-creation-offre" novalidate>
                 <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['creation_offre_csrf'], ENT_QUOTES, 'UTF-8'); ?>">
 

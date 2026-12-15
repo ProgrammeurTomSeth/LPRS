@@ -1,4 +1,5 @@
 
+// Bloque l'envoi du formulaire si le site web est vide
 document.addEventListener("DOMContentLoaded", function () {
 
     const formulaire = document.querySelector("form");

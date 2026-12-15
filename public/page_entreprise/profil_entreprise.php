@@ -41,6 +41,7 @@ if (estConnecte()) {
     }
 }
 
+// L'utilisateur est-il déjà rattaché à cette entreprise ?
 $estMonEntreprise = ($entreprise != null && $idEntrepriseUtilisateur == $entreprise->getIdEntreprise());
 
 // Poste actuel de l'utilisateur ("" s'il n'en a pas)

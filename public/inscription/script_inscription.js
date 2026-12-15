@@ -8,6 +8,7 @@ if (navToggle && mainNav) {
     navToggle.setAttribute('aria-expanded', String(isOpen));
   });
 
+  // Referme le menu après un clic sur un lien
   mainNav.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       mainNav.classList.remove('open');
@@ -36,6 +37,7 @@ if (registerForm) {
     return radio ? radio.value : '';
   };
 
+  // Affiche, rend obligatoires ou désactive les champs selon le profil
   const majChampsSelonRole = () => {
     const role = profilChoisi();
 
@@ -66,6 +68,7 @@ if (registerForm) {
     });
   };
 
+  // Mise à jour à chaque changement de profil, et une fois au chargement
   registerForm.querySelectorAll('input[name="role"]').forEach((radio) => {
     radio.addEventListener('change', majChampsSelonRole);
   });

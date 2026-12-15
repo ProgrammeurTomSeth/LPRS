@@ -6,11 +6,13 @@ require_once '../../src/modele/Utilisateur_Malik.php';
 require_once '../../src/repository/UtilisateurRepository_malik.php';
 require_once '../../src/repository/OffreRepository_Tom.php';
 
+// Il faut être connecté
 if (!estConnecte()) {
     header('Location: ../connexion/connexion.php');
     exit;
 }
 
+// Seul un partenaire/alumni validé et rattaché à une entreprise a accès à cette page
 $utilisateurRepository = new UtilisateurRepository_malik();
 $utilisateur = $utilisateurRepository->getUtilisateurParId($_SESSION['id_utilisateur']);
 
@@ -19,15 +21,18 @@ if ($utilisateur == null || !in_array($utilisateur->getRole(), array('partenaire
     exit;
 }
 
+// Jeton CSRF vérifié par les traitements
 if (empty($_SESSION['mes_offres_csrf'])) {
     $_SESSION['mes_offres_csrf'] = bin2hex(random_bytes(32));
 }
 
+// Offres de l'entreprise
 $offreRepository = new OffreRepository_Tom();
 $offres = $offreRepository->getMesOffresEntreprise($utilisateur->getIdEntreprise());
 $message = '';
 $typeMessage = '';
 
+// Message selon le résultat renvoyé par le traitement
 if (isset($_GET['resultat'])) {
     if ($_GET['resultat'] == 'statut_modifie') {
         $message = "Le statut de l'offre a bien été modifié.";
@@ -41,6 +46,7 @@ if (isset($_GET['resultat'])) {
     }
 }
 
+// Libellés affichés pour le type de contrat et le profil
 $types = array(
         'stage' => 'Stage',
         'alternance' => 'Alternance',
@@ -54,6 +60,7 @@ $profils = array(
         'alumni' => 'Alumni'
 );
 
+// Lien du menu à mettre en avant
 $pageActive = 'offres';
 ?>
 
@@ -122,6 +129,7 @@ $pageActive = 'offres';
                 <div class="mes-offres-liste">
                     <?php foreach ($offres as $offre) { ?>
                         <?php
+                        // Statut et nom de l'auteur de l'offre
                         $statutOuvert = ($offre['statut'] == 'ouverte');
                         $nomAuteur = trim(($offre['prenom_utilisateur'] ?? '') . ' ' . ($offre['nom_utilisateur'] ?? ''));
                         ?>
@@ -170,6 +178,7 @@ $pageActive = 'offres';
                                 <a href="Modifier_offre_Tom.php?id=<?php echo (int) $offre['id_offre']; ?>" class="btn btn-primary">
                                     Modifier
                                 </a>
+                                <!-- Bouton qui inverse le statut (ouverte <-> clôturée) -->
                                 <form method="POST" action="../../src/traitement/GestionOffreTraitement_Tom.php">
                                     <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['mes_offres_csrf']); ?>">
                                     <input type="hidden" name="id_offre" value="<?php echo (int) $offre['id_offre']; ?>">

@@ -7,6 +7,7 @@ class EntrepriseRepository_Tom
 {
     private PDO $connexionBdd;
 
+    // Récupère la connexion à la base
     public function __construct()
     {
         $bdd = new Bdd();

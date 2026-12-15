@@ -5,6 +5,7 @@ class EvenementRepository_ahmed
 {
     private $connexionBdd;
 
+    // Récupère la connexion à la base
     public function __construct()
     {
         $bdd = new Bdd();
@@ -77,6 +78,7 @@ class EvenementRepository_ahmed
         return $ligne['nb'];
     }
 
+    // Inscrit l'utilisateur à l'événement (inscription acceptée directement)
     public function inscrire($id_evenement, $id_utilisateur)
     {
         $req = $this->connexionBdd->prepare("INSERT INTO inscription_evenement (id_utilisateur, id_evenement, statut_inscription) VALUES (:id_utilisateur, :id_evenement, 'acceptee')");

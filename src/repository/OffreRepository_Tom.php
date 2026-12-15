@@ -3,16 +3,19 @@
 require_once __DIR__ . '/../bdd/bdd.php';
 require_once __DIR__ . '/../modele/Offre_Tom.php';
 
+// Repository : requêtes SQL sur les tables offre et candidature
 class OffreRepository_Tom
 {
     private $connexionBdd;
 
+    // Récupère la connexion à la base
     public function __construct()
     {
         $bdd = new Bdd();
         $this->connexionBdd = $bdd->getConnexionBdd();
     }
 
+    // Renvoie une offre (objet) ou null si elle n'existe pas
     public function getOffre($id_offre)
     {
         $req = $this->connexionBdd->prepare("SELECT * FROM offre WHERE id_offre = :id");
@@ -37,6 +40,7 @@ class OffreRepository_Tom
         return null;
     }
 
+    // Liste des offres ouvertes avec le nom de l'entreprise, date et salaire formatés
     public function getOffresOuvertes()
     {
         $req = $this->connexionBdd->prepare(
@@ -58,6 +62,7 @@ class OffreRepository_Tom
         return $req->fetchAll();
     }
 
+    // Vérifie si l'utilisateur a déjà postulé à cette offre
     public function aDejaPostule($id_offre, $id_utilisateur)
     {
         $req = $this->connexionBdd->prepare("SELECT COUNT(*) AS nb FROM candidature WHERE id_offre = :id_offre AND id_utilisateur = :id_utilisateur");
@@ -69,6 +74,7 @@ class OffreRepository_Tom
         return $ligne['nb'] > 0;
     }
 
+    // Enregistre une candidature
     public function ajouterCandidature($id_offre, $id_utilisateur, $motivation)
     {
         $req = $this->connexionBdd->prepare("INSERT INTO candidature (id_utilisateur, id_offre, motivation) VALUES (:id_utilisateur, :id_offre, :motivation)");
@@ -80,6 +86,7 @@ class OffreRepository_Tom
         ));
     }
 
+    // Ajoute une offre (statut "ouverte") et renvoie son identifiant
     public function ajouterOffre($offre)
     {
         if (!$offre instanceof Offre_Tom) {
@@ -105,6 +112,7 @@ class OffreRepository_Tom
         return $this->connexionBdd->lastInsertId();
     }
 
+    // Liste des offres publiées par une entreprise
     public function getMesOffresEntreprise($idEntreprise)
     {
         $requete = $this->connexionBdd->prepare(
@@ -130,6 +138,7 @@ class OffreRepository_Tom
         return $requete->fetchAll();
     }
 
+    // Ouvre ou clôture une offre (seulement si elle appartient à l'entreprise)
     public function modifierStatutOffreEntreprise($idOffre, $idEntreprise, $statut)
     {
         if (!in_array($statut, array('ouverte', 'cloturee'), true)) {
@@ -145,6 +154,7 @@ class OffreRepository_Tom
         return $requete->rowCount() > 0;
     }
 
+    // Renvoie une offre seulement si elle appartient à l'entreprise
     public function getOffreEntreprise($idOffre, $idEntreprise)
     {
         $requete = $this->connexionBdd->prepare("SELECT * FROM offre WHERE id_offre = :id_offre AND ref_entreprise = :id_entreprise");
@@ -155,6 +165,7 @@ class OffreRepository_Tom
         return $requete->fetch();
     }
 
+    // Modifie une offre de l'entreprise, renvoie true si une ligne a changé
     public function modifierOffre($idOffre, $idEntreprise, $titre, $description, $missions, $salaire, $type, $profilCible)
     {
         $requete = $this->connexionBdd->prepare(

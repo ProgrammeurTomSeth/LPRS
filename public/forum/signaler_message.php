@@ -18,6 +18,7 @@ if (!estConnecte()) {
 $idConnecte = $_SESSION['id_utilisateur'];
 $roleConnecte = $_SESSION['role'];
 
+// Identifiant du message à signaler (?id=...)
 $idMessage = 0;
 if (isset($_GET['id'])) {
     $idMessage = (int) $_GET['id'];

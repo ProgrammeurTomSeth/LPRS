@@ -16,6 +16,7 @@ if (!estConnecte() || $_SESSION['role'] != 'gestionnaire') {
     exit;
 }
 
+// Lecture des champs du formulaire
 $repository = new UtilisateurRepository_malik();
 $action = lireChamp('action');
 $id = (int) lireChamp('id_utilisateur');

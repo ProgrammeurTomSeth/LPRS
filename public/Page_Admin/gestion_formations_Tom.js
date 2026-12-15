@@ -1,3 +1,4 @@
+// Demande une confirmation avant de supprimer une formation
 document.addEventListener('DOMContentLoaded', function () {
     const formulairesSuppression = document.querySelectorAll('.form-suppression-formation');
     formulairesSuppression.forEach(function (formulaire) {

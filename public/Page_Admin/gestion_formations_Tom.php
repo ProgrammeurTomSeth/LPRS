@@ -3,12 +3,15 @@ require_once '../../src/traitement/SessionUtilisateur_ahmed.php';
 require_once '../../src/bdd/bdd.php';
 require_once '../../src/modele/formation_anais.php';
 require_once '../../src/repository/Formation_ahmed.php';
+// Page réservée au gestionnaire
 if (!estConnecte() || $_SESSION['role'] != 'gestionnaire') {
     header('Location: ../connexion/connexion.php');
     exit;
 }
+// Liste des formations
 $formationRepository = new Formation_ahmed();
 $formations = $formationRepository->getAllFormations();
+// Si ?modifier=ID : on charge la formation à modifier
 $formationAModifier = null;
 if (isset($_GET['modifier'])) {
     $formationAModifier = $formationRepository->getFormation((int) $_GET['modifier']);
@@ -18,6 +21,7 @@ if (isset($_GET['modifier'])) {
         exit;
     }
 }
+// Messages laissés en session par le traitement (affichés une seule fois)
 $message = '';
 $erreur = '';
 if (!empty($_SESSION['formation_message'])) {
@@ -28,7 +32,9 @@ if (!empty($_SESSION['formation_erreur'])) {
     $erreur = $_SESSION['formation_erreur'];
     unset($_SESSION['formation_erreur']);
 }
+// Lien du menu à mettre en avant
 $pageActive = 'admin_formations';
+// Libellé affiché pour chaque type
 $typesFormation = array(
         'bac_pro' => 'Bac professionnel',
         'bac_techno' => 'Bac technologique',
@@ -70,6 +76,7 @@ $typesFormation = array(
             <a href="page_admin.php" class="formations-retour">
                 ← Retour à l'administration
             </a>
+            <!-- Messages de succès / d'erreur -->
             <?php if ($message != '') { ?>
                 <p class="form-status form-status--success" role="status">
                     <?php echo htmlspecialchars($message); ?>
@@ -81,6 +88,7 @@ $typesFormation = array(
                 </p>
             <?php } ?>
             <div class="formations-admin-card">
+                <!-- Formulaire de modification, ou d'ajout si aucune formation n'est choisie -->
                 <?php if ($formationAModifier != null) { ?>
                     <h2>Modifier une formation</h2>
                     <p>Modifiez le nom, le type et la description de cette formation.</p>
@@ -161,6 +169,7 @@ $typesFormation = array(
                         </p>
                     </div>
                 </div>
+                <!-- Tableau des formations -->
                 <?php if (count($formations) == 0) { ?>
                     <p class="formations-vide">
                         Aucune formation n'est enregistrée.
@@ -204,6 +213,7 @@ $typesFormation = array(
                                     </td>
                                     <td class="formations-actions">
                                         <a href="gestion_formations_Tom.php?modifier=<?php echo (int) $formation['id_formation']; ?>" class="btn btn-outline btn-sm">Modifier</a>
+                                        <!-- Suppression avec confirmation (gestion_formations_Tom.js) -->
                                         <form method="post" action="../../src/traitement/GestionFormationTraitement_Tom.php" class="form-suppression-formation" data-confirmation="<?php echo htmlspecialchars('Attention : supprimer « ' . $formation['nom_formation'] . ' » ? Les élèves actuellement inscrits dans cette formation n’auront plus de formation associée.', ENT_QUOTES); ?>">
                                             <input type="hidden" name="action" value="supprimer">
                                             <input type="hidden" name="id_formation" value="<?php echo (int) $formation['id_formation']; ?>">

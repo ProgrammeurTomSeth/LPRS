@@ -11,11 +11,13 @@ require_once '../bdd/bdd.php';
 require_once '../modele/Forum_ahmed.php';
 require_once '../repository/ForumRepository_ahmed.php';
 
+// Il faut être connecté
 if (!estConnecte()) {
     header('Location: ../../public/connexion/connexion.php');
     exit;
 }
 
+// Accès uniquement par le formulaire (POST)
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header('Location: ../../public/forum/forum.php');
     exit;

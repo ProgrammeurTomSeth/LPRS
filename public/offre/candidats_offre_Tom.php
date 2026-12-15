@@ -6,6 +6,7 @@ require_once '../../src/modele/Utilisateur_Malik.php';
 require_once '../../src/repository/UtilisateurRepository_malik.php';
 require_once '../../src/repository/OffreRepository_Tom.php';
 
+// Il faut être connecté
 if (!estConnecte()) {
     header('Location: ../connexion/connexion.php');
     exit;
@@ -20,6 +21,7 @@ if ($utilisateur == null || !in_array($utilisateur->getRole(), array('partenaire
     exit;
 }
 
+// Jeton CSRF vérifié par le traitement
 if (empty($_SESSION['mes_offres_csrf'])) {
     $_SESSION['mes_offres_csrf'] = bin2hex(random_bytes(32));
 }
@@ -34,6 +36,7 @@ if (!$offre) {
     exit;
 }
 
+// Candidatures reçues pour cette offre
 $candidatures = $offreRepository->getCandidatures($idOffre);
 
 // Message laissé par src/traitement/CandidatureTraitement_Tom.php
@@ -52,11 +55,13 @@ if (isset($_GET['resultat'])) {
     }
 }
 
+// Libellé affiché pour le rôle du candidat
 $roles = array(
         'etudiant' => 'Étudiant',
         'alumni' => 'Alumni'
 );
 
+// Lien du menu à mettre en avant
 $pageActive = 'offres';
 ?>
 

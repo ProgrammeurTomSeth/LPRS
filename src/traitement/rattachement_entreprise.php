@@ -9,11 +9,13 @@ require_once '../modele/Entreprise_Tom.php';
 require_once '../repository/UtilisateurRepository_malik.php';
 require_once '../repository/EntrepriseRepository_Tom.php';
 
+// Il faut être connecté
 if (!estConnecte()) {
     header('Location: ../../public/connexion/connexion.php');
     exit;
 }
 
+// Lecture des champs du formulaire
 $idEntreprise = (int) lireChamp('id_entreprise');
 $action = lireChamp('action');
 $poste = lireChamp('poste');
@@ -24,11 +26,13 @@ if (lireChamp('retour') == 'profil') {
     $retour = '../../public/page_entreprise/profil_entreprise.php?id=' . $idEntreprise;
 }
 
+// Accès uniquement par le formulaire (POST)
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header('Location: ' . $retour);
     exit;
 }
 
+// Seuls les alumni et partenaires sont concernés ; action "detacher" ou rattachement
 $utilisateurRepository = new UtilisateurRepository_malik();
 $utilisateur = $utilisateurRepository->getUtilisateurParId($_SESSION['id_utilisateur']);
 

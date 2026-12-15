@@ -5,6 +5,7 @@ class Bdd
 {
     private $connexionBdd;
 
+    // Ouvre la connexion PDO dès la création de l'objet
     public function __construct()
     {
         // Paramètres du poste de développement (WAMP)
@@ -31,6 +32,7 @@ class Bdd
         }
     }
 
+    // Renvoie l'objet PDO pour exécuter les requêtes
     public function getConnexionBdd()
     {
         return $this->connexionBdd;

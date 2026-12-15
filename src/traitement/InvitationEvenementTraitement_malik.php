@@ -14,6 +14,7 @@ if (!estConnecte() || $_SESSION['role'] != 'professeur') {
     exit;
 }
 
+// Lecture de l'événement et de l'action (accepter / refuser)
 $idProfesseur = $_SESSION['id_utilisateur'];
 $idEvenement = (int) lireChamp('id_evenement');
 $action = lireChamp('action');

@@ -6,9 +6,11 @@ require_once '../../src/modele/Utilisateur_Malik.php';
 require_once '../../src/repository/UtilisateurRepository_malik.php';
 require_once '../../src/repository/OffreRepository_Tom.php';
 
+// Raccourci de htmlspecialchars (accepte aussi null)
 function h($valeur){
     return htmlspecialchars((string) ($valeur ?? ''), ENT_QUOTES, 'UTF-8');
 }
+// Message affiché selon le code ?resultat= renvoyé par le traitement
 $messages = array(
         'succes' => 'Votre candidature a bien été enregistrée.',
         'connexion' => 'Vous devez être connecté pour postuler.',
@@ -29,12 +31,14 @@ if (isset($_GET['resultat']) && isset($messages[$_GET['resultat']])) {
     $message = $messages[$resultat];
 }
 
+// Erreur laissée en session par la création d'offre
 if (!empty($_SESSION['creation_offre_erreur'])) {
     $resultat = 'erreur';
     $message = $_SESSION['creation_offre_erreur'];
     unset($_SESSION['creation_offre_erreur']);
 }
 
+// Libellés affichés pour le type de contrat et le profil
 $types = array(
         'stage' => 'Stage',
         'alternance' => 'Alternance',
@@ -48,6 +52,7 @@ $profils = array(
         'alumni' => 'Alumni'
 );
 
+// Rôle de l'utilisateur et droit de publier des offres
 $roleUtilisateur = '';
 $peutCreerOffre = false;
 
@@ -60,9 +65,11 @@ if (estConnecte()) {
     }
 }
 
+// Offres ouvertes à afficher
 $offreRepository = new OffreRepository_Tom();
 $offres = $offreRepository->getOffresOuvertes();
 
+// Lien du menu à mettre en avant
 $pageActive = 'offres';
 
 ?>
@@ -101,6 +108,7 @@ $pageActive = 'offres';
             <h2>Les offres disponibles</h2>
             <p class="section-description">Retrouvez ici les offres actuellement ouvertes aux candidatures.</p>
 
+            <!-- Bouton visible seulement pour un partenaire/alumni autorisé -->
             <?php if ($peutCreerOffre): ?>
                 <div class="offres-actions">
                     <a href="mes_offres_Tom.php" class="btn btn-primary">
@@ -108,6 +116,7 @@ $pageActive = 'offres';
                     </a>
                 </div>
             <?php endif; ?>
+            <!-- Résultat de la candidature ou de la création -->
             <?php if ($message !== ''): ?>
                 <div class="message <?= in_array($resultat, ['succes', 'creation_succes'], true) ? 'message-succes' : 'message-erreur' ?>" role="<?= in_array($resultat, ['succes', 'creation_succes'], true) ? 'status' : 'alert' ?>">
                     <?= h($message) ?>
@@ -122,6 +131,7 @@ $pageActive = 'offres';
                 <div class="offres-grille">
                     <?php foreach ($offres as $offre): ?>
                         <?php
+                        // L'utilisateur peut-il postuler à cette offre ?
                         $idOffre = (int) $offre['id_offre'];
                         $bonRole = ($roleUtilisateur === 'etudiant' || $roleUtilisateur === 'alumni');
                         $profilCompatible = ($offre['profil_cible'] === 'tous' || $offre['profil_cible'] === $roleUtilisateur);
@@ -181,6 +191,7 @@ $pageActive = 'offres';
                                     <?= h($offre['date_fr']) ?>
                                 </p>
                             </div>
+                            <!-- Formulaire de candidature, ou la raison pour laquelle on ne peut pas postuler -->
                             <div class="offre-candidature">
                                 <?php if ($dejaPostule): ?>
                                     <p class="deja-postule">Vous avez déjà postulé à cette offre.</p>

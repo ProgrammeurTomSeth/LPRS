@@ -13,6 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
     exit;
 }
 
+// Lecture des champs et vérifications
 $mail = lireChamp('mail');
 $mdp = lireChamp('mdp');
 $erreur = "";

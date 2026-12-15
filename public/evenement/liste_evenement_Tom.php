@@ -4,10 +4,12 @@ require_once '../../src/traitement/SessionUtilisateur_ahmed.php';
 require_once '../../src/bdd/bdd.php';
 require_once '../../src/repository/EvenementRepository_ahmed.php';
 
+// Raccourci de htmlspecialchars (accepte aussi null)
 function h($valeur){
     return htmlspecialchars((string) ($valeur ?? ''), ENT_QUOTES, 'UTF-8');
 }
 
+// Message affiché selon le code ?resultat= renvoyé par le traitement
 $messages = array(
         'succes' => 'Votre inscription a bien été enregistrée.',
         'connexion' => 'Vous devez être connecté pour vous inscrire.',
@@ -26,9 +28,11 @@ if (isset($_GET['resultat']) && isset($messages[$_GET['resultat']])) {
     $message = $messages[$resultat];
 }
 
+// Événements publiés à afficher
 $evenementRepository = new EvenementRepository_ahmed();
 $evenements = $evenementRepository->getEvenementsPublies();
 
+// Lien du menu à mettre en avant
 $pageActive = 'evenements';
 
 ?>
@@ -76,6 +80,7 @@ $pageActive = 'evenements';
             <p class="evenements-description">
                 Retrouvez les événements publiés et consultez leurs informations pratiques.
             </p>
+            <!-- Résultat de l'inscription -->
             <?php if ($message !== ''): ?>
                 <div class="form-status <?= $resultat === 'succes' ? '' : 'form-status--error' ?>" role="<?= $resultat === 'succes' ? 'status' : 'alert' ?>">
                     <?= h($message) ?>
@@ -93,6 +98,7 @@ $pageActive = 'evenements';
                 <div class="evenements-grille">
                     <?php foreach ($evenements as $evenement): ?>
                         <?php
+                        // Calcul des places restantes, de l'état (terminé, complet) et de l'inscription de l'utilisateur
                         $nombreInscrits = (int) ($evenement['nombre_inscrits'] ?? 0);
                         $nombrePlaces = (isset($evenement['nb_places']) && $evenement['nb_places'] !== '') ? (int) $evenement['nb_places'] : null;
                         $placesRestantes = $nombrePlaces !== null
@@ -161,6 +167,7 @@ $pageActive = 'evenements';
                                 </span>
                             </div>
 
+                            <!-- Bouton d'inscription, ou la raison pour laquelle on ne peut pas s'inscrire -->
                             <div class="evenement-actions">
                                 <?php if ($termine): ?>
                                     <span class="btn btn-outline" aria-disabled="true">

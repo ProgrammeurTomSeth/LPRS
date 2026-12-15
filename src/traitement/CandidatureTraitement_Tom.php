@@ -11,11 +11,13 @@ require_once '../repository/UtilisateurRepository_malik.php';
 require_once '../repository/OffreRepository_Tom.php';
 require_once '../mail/Mailer_ahmed.php';
 
+// Accès uniquement en POST et connecté
 if ($_SERVER['REQUEST_METHOD'] != 'POST' || !estConnecte()) {
     header('Location: ../../public/offre/mes_offres_Tom.php');
     exit;
 }
 
+// Seul un partenaire/alumni validé et rattaché à une entreprise peut gérer les candidatures
 $utilisateurRepository = new UtilisateurRepository_malik();
 $utilisateur = $utilisateurRepository->getUtilisateurParId($_SESSION['id_utilisateur']);
 
@@ -24,11 +26,13 @@ if ($utilisateur == null || !in_array($utilisateur->getRole(), array('partenaire
     exit;
 }
 
+// Vérifie le jeton CSRF du formulaire
 if (!isset($_POST['csrf_token']) || !isset($_SESSION['mes_offres_csrf']) || !hash_equals($_SESSION['mes_offres_csrf'], $_POST['csrf_token'])) {
     header('Location: ../../public/offre/mes_offres_Tom.php?resultat=erreur');
     exit;
 }
 
+// Les identifiants doivent être des nombres
 if (!isset($_POST['id_offre']) || !ctype_digit((string) $_POST['id_offre']) || !isset($_POST['id_candidat']) || !ctype_digit((string) $_POST['id_candidat'])) {
     header('Location: ../../public/offre/mes_offres_Tom.php?resultat=erreur');
     exit;

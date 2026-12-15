@@ -9,11 +9,13 @@ require_once __DIR__ . '/../lib/phpmailer/SMTP.php';
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
+// Une méthode par email envoyé par le site
 class Mailer_ahmed
 {
     // Tableau associatif lu dans config.mail.local.php (null si le fichier n'existe pas)
     private $config;
 
+    // Charge la configuration SMTP si le fichier existe
     public function __construct()
     {
         $this->config = null;

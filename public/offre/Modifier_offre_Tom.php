@@ -6,11 +6,13 @@ require_once '../../src/modele/Utilisateur_Malik.php';
 require_once '../../src/repository/UtilisateurRepository_malik.php';
 require_once '../../src/repository/OffreRepository_Tom.php';
 
+// Il faut être connecté
 if (!estConnecte()) {
     header('Location: ../connexion/connexion.php');
     exit;
 }
 
+// Seul un partenaire/alumni validé et rattaché à une entreprise peut modifier
 $utilisateurRepository = new UtilisateurRepository_malik();
 $utilisateur = $utilisateurRepository->getUtilisateurParId($_SESSION['id_utilisateur']);
 
@@ -19,11 +21,13 @@ if ($utilisateur == null || !in_array($utilisateur->getRole(), array('partenaire
     exit;
 }
 
+// L'identifiant de l'offre doit être un nombre
 if (!isset($_GET['id']) || !ctype_digit((string) $_GET['id'])) {
     header('Location: mes_offres_Tom.php');
     exit;
 }
 
+// L'offre doit appartenir à l'entreprise de l'utilisateur
 $idOffre = (int) $_GET['id'];
 $idEntreprise = $utilisateur->getIdEntreprise();
 $offreRepository = new OffreRepository_Tom();
@@ -34,10 +38,12 @@ if (!$offre) {
     exit;
 }
 
+// Jeton CSRF vérifié par le traitement
 if (empty($_SESSION['modifier_offre_csrf'])) {
     $_SESSION['modifier_offre_csrf'] = bin2hex(random_bytes(32));
 }
 
+// Erreur laissée en session par le traitement
 $erreur = '';
 
 if (isset($_SESSION['modifier_offre_erreur'])) {
@@ -45,6 +51,7 @@ if (isset($_SESSION['modifier_offre_erreur'])) {
     unset($_SESSION['modifier_offre_erreur']);
 }
 
+// Valeurs saisies avant l'erreur
 $anciennesValeurs = array();
 
 if (isset($_SESSION['modifier_offre_anciennes_valeurs'])) {
@@ -52,10 +59,12 @@ if (isset($_SESSION['modifier_offre_anciennes_valeurs'])) {
     unset($_SESSION['modifier_offre_anciennes_valeurs']);
 }
 
+// Valeur du champ : d'abord la saisie précédente, sinon la valeur en base
 function valeurModification($nom, $offre, $anciennesValeurs){
     $valeur = $anciennesValeurs[$nom] ?? $offre[$nom] ?? '';
     return htmlspecialchars((string) $valeur, ENT_QUOTES, 'UTF-8');
 }
+// Lien du menu à mettre en avant
 $pageActive = 'offres';
 ?>
 
@@ -103,6 +112,7 @@ $pageActive = 'offres';
                     <?php echo htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8'); ?>
                 </div>
             <?php } ?>
+            <!-- Formulaire pré-rempli avec l'offre -->
             <form action="../../src/traitement/ModifierOffreTraitement_Tom.php" method="POST" class="form-creation-offre">
                 <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['modifier_offre_csrf'], ENT_QUOTES, 'UTF-8'); ?>">
                 <input type="hidden" name="id_offre" value="<?php echo (int) $idOffre; ?>">

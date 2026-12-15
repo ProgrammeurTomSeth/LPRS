@@ -5,11 +5,13 @@ require_once '../bdd/bdd.php';
 require_once '../modele/formation_anais.php';
 require_once '../repository/Formation_ahmed.php';
 
+// Réservé au gestionnaire
 if (!estConnecte() || $_SESSION['role'] != 'gestionnaire') {
     header('Location: ../../public/connexion/connexion.php');
     exit;
 }
 
+// Le formulaire doit être envoyé en POST
 if ($_SERVER['REQUEST_METHOD'] != 'POST') {
     header('Location: ../../public/Page_Admin/gestion_formations_Tom.php');
     exit;
@@ -18,9 +20,11 @@ if ($_SERVER['REQUEST_METHOD'] != 'POST') {
 $action = lireChamp('action');
 $formationRepository = new Formation_ahmed();
 $pageGestion = '../../public/Page_Admin/gestion_formations_Tom.php';
+// Types de formation acceptés
 $typesAutorises = array('bac_pro', 'bac_techno', 'bts');
 
 if ($action == 'ajouter') {
+    // Ajout d'une formation
     $nom = trim((string) lireChamp('nom_formation'));
     $type = lireChamp('type_formation');
     $description = trim((string) lireChamp('description'));
@@ -49,6 +53,7 @@ if ($action == 'ajouter') {
         }
     }
 } elseif ($action == 'modifier') {
+    // Modification d'une formation
     $idFormation = (int) lireChamp('id_formation');
     $nom = trim((string) lireChamp('nom_formation'));
     $type = lireChamp('type_formation');
@@ -81,6 +86,7 @@ if ($action == 'ajouter') {
         }
     }
 } elseif ($action == 'supprimer') {
+    // Suppression d'une formation
     $idFormation = (int) lireChamp('id_formation');
     if ($idFormation <= 0 || $formationRepository->getFormation($idFormation) == null) {
         $_SESSION['formation_erreur'] = "La formation à supprimer n'existe pas.";
@@ -95,5 +101,6 @@ if ($action == 'ajouter') {
 } else {
     $_SESSION['formation_erreur'] = "L'action demandée n'est pas reconnue.";
 }
+// Retour à la page de gestion (le message est stocké en session)
 header('Location: ' . $pageGestion);
 exit;

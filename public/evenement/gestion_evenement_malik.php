@@ -49,6 +49,7 @@ if (!empty($_SESSION['gestion_erreur'])) {
     $_SESSION['gestion_erreur'] = "";
 }
 
+// Lien du menu à mettre en avant
 $pageActive = 'evenements';
 
 ?>

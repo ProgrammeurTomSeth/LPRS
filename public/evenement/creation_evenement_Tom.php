@@ -2,11 +2,13 @@
 
 require_once '../../src/traitement/SessionUtilisateur_ahmed.php';
 
+// Il faut être connecté
 if (!estConnecte()) {
     header('Location: ../connexion/connexion.php');
     exit;
 }
 
+// Erreur laissée en session par le traitement
 $erreur = "";
 if (!empty($_SESSION['evenement_erreur'])) {
     $erreur = $_SESSION['evenement_erreur'];
@@ -112,12 +114,14 @@ if ($estGestionnaire) {
 
                         <div class="form-group">
                             <label for="recherche_utilisateur">Ajouter des co-organisateurs</label>
+                            <!-- Recherche dynamique en JavaScript (creation_evenement_Tom.js) -->
                             <input type="text" id="recherche_utilisateur" placeholder="Rechercher par nom, prénom ou email" autocomplete="off">
                             <div id="resultats_recherche" class="resultats"></div>
                         </div>
 
                         <div class="form-group">
                             <label>Co-organisateurs sélectionnés</label>
+                            <!-- Rempli par le JavaScript avec des champs cachés coorganisateurs[] -->
                             <div id="organisateurs_selectionnes"></div>
                         </div>
 

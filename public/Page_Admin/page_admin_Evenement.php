@@ -108,6 +108,7 @@ $pageActive = 'admin_evenements';
                                     <td data-label="Places"><?php if ($evenement['nb_places'] != null) { echo $evenement['nb_places']; } else { echo '—'; } ?></td>
                                     <td data-label="Actions">
                                         <div class="actions-boutons actions-boutons--2">
+                                            <!-- Valider ou refuser l'événement -->
                                             <form method="post" action="../../src/traitement/ActionAdmin_malik.php" class="inline">
                                                 <input type="hidden" name="id_evenement" value="<?php echo $evenement['id_evenement']; ?>">
                                                 <button type="submit" name="action" value="valider_evenement" class="btn btn-primary btn-sm">Valider</button>

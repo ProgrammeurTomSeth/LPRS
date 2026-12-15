@@ -5,9 +5,11 @@ require_once '../../src/bdd/bdd.php';
 require_once '../../src/modele/Entreprise_Tom.php';
 require_once '../../src/repository/EntrepriseRepository_Tom.php';
 
+// Message à afficher et lien vers l'entreprise si elle existe déjà
 $message = '';
 $lienEntreprise = '';
 
+// Traitement du formulaire d'ajout
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $nom = trim($_POST['nom'] ?? '');
@@ -55,6 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
+<!-- Affichage du message (erreur ou entreprise déjà existante) -->
 <?php if (!empty($message)) { ?>
     <div class="message">
         <p><?php echo htmlspecialchars($message); ?></p>

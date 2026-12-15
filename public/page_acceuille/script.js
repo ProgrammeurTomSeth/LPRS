@@ -8,6 +8,7 @@ if (navToggle && mainNav) {
     navToggle.setAttribute('aria-expanded', String(isOpen));
   });
 
+  // Referme le menu après un clic sur un lien
   mainNav.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       mainNav.classList.remove('open');

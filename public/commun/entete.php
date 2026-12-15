@@ -80,10 +80,12 @@ if (estConnecte() && $_SESSION['role'] == 'gestionnaire') {
             </ul>
         </nav>
 
+        <!-- Boutons Connexion / Inscription ou Déconnexion / Profil -->
         <div class="header-actions">
             <?php afficherActionsHeader(); ?>
         </div>
 
+        <!-- Bouton du menu mobile (géré par le JavaScript de chaque page) -->
         <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
             <span></span><span></span><span></span>
         </button>

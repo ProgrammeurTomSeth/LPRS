@@ -9,6 +9,7 @@ class ForumRepository_ahmed
 {
     private $connexionBdd;
 
+    // Récupère la connexion à la base
     public function __construct()
     {
         $bdd = new Bdd();

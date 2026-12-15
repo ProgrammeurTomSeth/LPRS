@@ -7,6 +7,7 @@ require_once '../modele/evenement_anais.php';
 require_once '../repository/UtilisateurRepository_malik.php';
 require_once '../repository/EvenementRepository_ahmed.php';
 
+// Il faut être connecté
 if (!estConnecte()) {
     header('Location: ../../public/connexion/connexion.php');
     exit;
@@ -17,12 +18,14 @@ $roleConnecte = $_SESSION['role'];
 
 $utilisateurRepository = new UtilisateurRepository_malik();
 
+// Appel JavaScript (fetch) : renvoie en JSON les organisateurs trouvés
 if (isset($_GET['recherche'])) {
     $utilisateurs = $utilisateurRepository->rechercherOrganisateurs($_GET['recherche'], $idConnecte);
     echo json_encode($utilisateurs);
     exit;
 }
 
+// Lecture des champs du formulaire
 $typeEvenement = lireChamp('type_evenement');
 $titre = lireChamp('titre');
 $description = lireChamp('description');
@@ -34,6 +37,7 @@ $dateEvenement = lireChamp('date_evenement');
 // La date arrive du champ datetime-local au format "2026-12-05T18:00"
 $dateValide = ($dateEvenement != null && strtotime($dateEvenement) != false);
 
+// Vérification des champs
 $erreur = "";
 if (empty($typeEvenement) || empty($titre) || empty($description) || empty($lieu) || empty($dateEvenement)) {
     $erreur = "Veuillez remplir tous les champs obligatoires.";
@@ -45,15 +49,18 @@ if (empty($typeEvenement) || empty($titre) || empty($description) || empty($lieu
     $erreur = "Un des champs est trop long.";
 }
 
+// En cas d'erreur : retour au formulaire avec le message
 if ($erreur != "") {
     $_SESSION['evenement_erreur'] = $erreur;
     header('Location: ../../public/evenement/creation_evenement_Tom.php');
     exit;
 }
 
+// Liste des organisateurs (id => rôle), en commençant par le créateur
 $organisateurs = array();
 $organisateurs[$idConnecte] = $roleConnecte;
 
+// Ajoute les co-organisateurs valides (pas de gestionnaire, compte validé)
 if (isset($_POST['coorganisateurs'])) {
     foreach ($_POST['coorganisateurs'] as $idCoorganisateur) {
         $coorganisateur = $utilisateurRepository->getUtilisateurParId((int) $idCoorganisateur);
@@ -63,6 +70,7 @@ if (isset($_POST['coorganisateurs'])) {
     }
 }
 
+// Y a-t-il un professeur parmi les organisateurs ?
 $professeurPresent = false;
 foreach ($organisateurs as $id => $role) {
     if ($role == 'professeur') {
@@ -85,6 +93,7 @@ if ($roleConnecte == 'gestionnaire') {
     $statut = 'en_attente';
 }
 
+// Construction puis enregistrement de l'événement
 $evenement = new evenement_anais();
 $evenement->setTypeEvenement($typeEvenement);
 $evenement->setTitre($titre);
@@ -115,6 +124,7 @@ if ($roleConnecte == 'gestionnaire') {
     exit;
 }
 
+// Message affiché sur le profil selon le rôle
 if ($roleConnecte == 'etudiant') {
     $_SESSION['message_profil'] = "L'événement a été créé. Le professeur doit d'abord accepter d'y participer, puis un gestionnaire le validera.";
 } else {

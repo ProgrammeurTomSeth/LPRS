@@ -1,3 +1,4 @@
+// Menu mobile
 const navToggle = document.getElementById('nav-toggle');
 const mainNav = document.getElementById('main-nav');
 
@@ -8,6 +9,7 @@ if (navToggle && mainNav) {
     });
 }
 
+// Recherche de co-organisateurs (liste gardée dans une Map : id => utilisateur)
 const rechercheInput = document.getElementById('recherche_utilisateur');
 const resultats = document.getElementById('resultats_recherche');
 const selection = document.getElementById('organisateurs_selectionnes');
@@ -19,11 +21,13 @@ if (rechercheInput) {
 
             const recherche = this.value.trim();
 
+            // On attend au moins 2 caractères
             if (recherche.length < 2) {
                 resultats.innerHTML = '';
                 return;
             }
 
+            // Demande au serveur les utilisateurs correspondants (réponse JSON)
             fetch('../../src/traitement/EvenementTraitement_Tom.php?recherche=' + encodeURIComponent(recherche))
                 .then(response => response.json())
                 .then(utilisateurs => {
@@ -37,6 +41,7 @@ if (rechercheInput) {
                     }
                     utilisateurs.forEach(
                         utilisateur => {
+                            // On n'affiche pas ceux déjà sélectionnés
                             if (
                                 utilisateursSelectionnes.has(
                                     String(utilisateur.id_utilisateur)
@@ -44,6 +49,7 @@ if (rechercheInput) {
                             ) {
                                 return;
                             }
+                            // Ligne de résultat avec un bouton « Ajouter »
                             const div = document.createElement('div')
                             div.className = 'utilisateur';
                             div.innerHTML =
@@ -98,6 +104,7 @@ if (rechercheInput) {
     );
 }
 
+// Ajoute un organisateur à la sélection (sans doublon)
 function ajouterOrganisateur(utilisateur) {
     const id = String(utilisateur.id_utilisateur);
     if (utilisateursSelectionnes.has(id)) {
@@ -107,11 +114,13 @@ function ajouterOrganisateur(utilisateur) {
     afficherOrganisateurs();
 }
 
+// Retire un organisateur de la sélection
 function supprimerOrganisateur(id) {
     utilisateursSelectionnes.delete(String(id));
     afficherOrganisateurs();
 }
 
+// Réaffiche la sélection ; chaque organisateur a un champ caché envoyé au serveur
 function afficherOrganisateurs() {
     selection.innerHTML = '';
     utilisateursSelectionnes.forEach(
@@ -151,6 +160,7 @@ function afficherOrganisateurs() {
     );
 }
 
+// Échappe le texte pour éviter l'injection de HTML
 function escapeHtml(texte) {
     const div = document.createElement('div');
     div.textContent = texte;

@@ -23,6 +23,7 @@ document.querySelectorAll('.admin-card--liste').forEach((carte) => {
     const lignes = carte.querySelectorAll('.admin-table tbody tr');
     const unite = (compteur && compteur.dataset.unite) ? compteur.dataset.unite : 'utilisateur';
 
+    // Cache les lignes qui ne correspondent pas et met à jour le compteur
     function filtrer() {
         const texte = champRecherche.value.trim().toLowerCase();
         let visibles = 0;

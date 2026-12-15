@@ -1,5 +1,6 @@
 <?php
 
+// Modèle : représente une ligne de la table offre
 class Offre_Tom{
     private $id_offre;
     private $titre;

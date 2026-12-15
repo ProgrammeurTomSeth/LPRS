@@ -10,11 +10,13 @@ require_once '../repository/Formation_ahmed.php';
 require_once '../repository/EntrepriseRepository_Tom.php';
 require_once '../mail/Mailer_ahmed.php';
 
+// Accès uniquement par le formulaire (POST)
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header('Location: ../../public/inscription/inscription.php');
     exit;
 }
 
+// Lecture des champs du formulaire
 $role = lireChamp('role');
 $nom = lireChamp('nom_utilisateur');
 $prenom = lireChamp('prenom_utilisateur');
@@ -31,6 +33,7 @@ $poste = lireChamp('poste');
 $motifInscription = lireChamp('motif_inscription');
 $consentement = lireChamp('consentement');
 
+// Formations cochées par un professeur (identifiants valides, sans doublon)
 $formationsProfesseur = array();
 if (isset($_POST['formations_professeur']) && is_array($_POST['formations_professeur'])) {
     foreach ($_POST['formations_professeur'] as $id) {
@@ -40,8 +43,10 @@ if (isset($_POST['formations_professeur']) && is_array($_POST['formations_profes
         }
     }
 }
+// Liste des erreurs à afficher
 $erreurs = array();
 
+// Vérifications communes à tous les profils
 if (empty($nom) || empty($prenom)) {
     $erreurs[] = "Le nom et le prénom sont obligatoires.";
 }
@@ -60,6 +65,7 @@ if (empty($consentement)) {
     $erreurs[] = "Vous devez accepter l'utilisation de vos informations.";
 }
 
+// Vérifications propres à chaque profil (les champs inutiles sont vidés)
 $formationRepository = new Formation_ahmed();
 if ($role == 'etudiant' || $role == 'alumni') {
     if (empty($idFormation) || $formationRepository->getFormation($idFormation) == null) {
@@ -112,10 +118,12 @@ if ($role == 'etudiant' || $role == 'alumni') {
     $motifInscription = null;
 }
 
+// Seul le partenaire a un motif d'inscription
 if ($role != 'partenaire') {
     $motifInscription = null;
 }
 
+// CV : obligatoire pour l'étudiant, facultatif pour l'alumni, PDF de 2 Mo max
 $cvEnvoye = isset($_FILES['cv']) && $_FILES['cv']['error'] != UPLOAD_ERR_NO_FILE;
 if ($role == 'etudiant' || $role == 'alumni') {
     if (!$cvEnvoye) {
@@ -129,11 +137,13 @@ if ($role == 'etudiant' || $role == 'alumni') {
     }
 }
 
+// L'email doit être unique
 $repository = new UtilisateurRepository_malik();
 if (count($erreurs) == 0 && $repository->getUtilisateurParMail($mail) != null) {
     $erreurs[] = "Cette adresse email est déjà utilisée.";
 }
 
+// En cas d'erreur : on garde les valeurs saisies et on revient au formulaire
 if (count($erreurs) > 0) {
     $_SESSION['inscription_erreurs'] = $erreurs;
     $_SESSION['inscription_valeurs'] = array(
@@ -156,6 +166,7 @@ if (count($erreurs) > 0) {
     exit;
 }
 
+// Enregistrement du CV avec un nom aléatoire
 $cv = null;
 if (($role == 'etudiant' || $role == 'alumni') && $cvEnvoye) {
     $dossier = '../../uploads/cv/';
@@ -168,6 +179,7 @@ if (($role == 'etudiant' || $role == 'alumni') && $cvEnvoye) {
     }
 }
 
+// Création du compte (en attente de validation, mot de passe haché)
 $utilisateur = new Utilisateur_Malik();
 $utilisateur->setNom($nom);
 $utilisateur->setPrenom($prenom);
@@ -187,6 +199,7 @@ $utilisateur->setPoste($poste);
 
 $repository->ajouterUtilisateur($utilisateur);
 
+// Enregistre les formations où intervient le professeur
 if ($role == 'professeur') {
     $utilisateurCree = $repository->getUtilisateurParMail($mail);
     if ($utilisateurCree != null) {
@@ -197,6 +210,7 @@ if ($role == 'professeur') {
     }
 }
 
+// Email de confirmation puis retour au formulaire avec un message
 $mailer = new Mailer_ahmed();
 $mailer->envoyerCompteCree($utilisateur);
 

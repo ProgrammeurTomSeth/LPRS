@@ -24,6 +24,7 @@ if ($utilisateur == null) {
     exit;
 }
 
+// Libellés affichés pour les statuts
 $statutsEvenement = array(
     'brouillon' => 'Brouillon',
     'en_attente' => 'En attente',
@@ -35,6 +36,7 @@ $statutsInscription = array(
     'refusee' => 'Refusée'
 );
 
+// Événements organisés et événements où l'utilisateur est inscrit
 $evenementRepository = new EvenementRepository_ahmed();
 $evenementsOrganises = $evenementRepository->getEvenementsOrganises($utilisateur->getIdUtilisateur());
 $evenementsInscrits = $evenementRepository->getEvenementsInscrits($utilisateur->getIdUtilisateur());

@@ -14,6 +14,7 @@ if (!estConnecte()) {
     exit;
 }
 
+// Accès uniquement par le formulaire (POST)
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header('Location: ../../public/profil/profil_utilisateur.php');
     exit;
